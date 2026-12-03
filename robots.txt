@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tefterapps.app/sitemap.xml
