@@ -1,5 +1,5 @@
 export const SITE = 'https://tefter.edvinkovacevic.com';
-export const EMAIL = 'support@tefterapps.app';
+export const EMAIL = 'tefter@edvinkovacevic.com';
 export const YEAR = 2026;
 
 export type Group = 'body' | 'mind' | 'home';
