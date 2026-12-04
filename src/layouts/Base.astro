@@ -1,0 +1,85 @@
+---
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import { EMAIL, SITE, YEAR } from '../consts';
+import { T, type Lang } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  altPath?: string;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+const t = T[lang];
+const other = T[t.other];
+const path = Astro.url.pathname;
+const url = SITE + path;
+const home = `${t.prefix}/`;
+const enPath = lang === 'en' ? path : altPath;
+const srPath = lang === 'sr' ? path : altPath;
+---
+
+<!doctype html>
+<html lang={t.html_lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {
+      altPath && (
+        <>
+          <link rel="alternate" hreflang="en" href={SITE + enPath} />
+          <link rel="alternate" hreflang="sr-Latn" href={SITE + srPath} />
+          <link rel="alternate" hreflang="x-default" href={SITE + enPath} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tefter" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${SITE}/assets/tefter-512.png`} />
+    <meta name="theme-color" content="#f3f0e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/assets/tefter.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/tefter-180.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={home}><Logo /><span>Tefter</span></a>
+        <nav class="nav">
+          <a class="opt" href={`${home}#apps`}>{t.nav_apps}</a>
+          <a class="opt" href={`${home}#promises`}>{t.nav_promises}</a>
+          <a class="opt" href={`${home}#faq`}>{t.nav_faq}</a>
+          {
+            altPath && (
+              <a class="lang" href={altPath} hreflang={other.html_lang} lang={other.html_lang}>
+                {t.other_label}
+              </a>
+            )
+          }
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>© {YEAR} Tefter · {t.foot_note}</span>
+        <nav>
+          <a href={`${t.prefix}/mera/`}>Mera</a>
+          <a href="/mera/privacy/">{t.foot_privacy}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,3 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL } from '../../consts';
+---
+
+<Base
+  lang="en"
+  title="Mera — Privacy policy / Politika privatnosti"
+  description="Mera does not collect, transmit or share any data. Everything you enter stays on your device."
+>
+<section>
+<div class="wrap narrow doc">
 <p class="crumbs"><a href="/">Tefter</a> / <a href="/mera/">Mera</a> / Privacy · <a href="#sr" lang="sr-Latn">Srpski</a></p>
 
 <h1>Mera — Privacy policy</h1>
@@ -88,7 +100,7 @@
 </p>
 
 <h2>Contact</h2>
-<p>Questions can be sent to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Questions can be sent to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 
 <hr>
 
@@ -179,5 +191,8 @@
 </p>
 
 <h2>Kontakt</h2>
-<p>Pitanja možeš da pošalješ na <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Pitanja možeš da pošalješ na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 </div>
+</div>
+</section>
+</Base>

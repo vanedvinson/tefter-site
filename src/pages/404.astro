@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { T } from '../i18n/strings';
+
+const en = T.en;
+const sr = T.sr;
+---
+
+<Base lang="en" title={en.nf_title} description={en.nf_p}>
+  <section>
+    <div class="wrap narrow center not-found">
+      <h1>{en.nf_h}</h1>
+      <p class="lead">{en.nf_p}</p>
+      <p><a class="btn btn-primary" href="/">{en.nf_home}</a></p>
+      <p lang="sr-Latn" class="nf-sr">{sr.nf_h} <a href="/sr/">{sr.nf_home}</a></p>
+    </div>
+  </section>
+</Base>

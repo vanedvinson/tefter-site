@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Heatmap from './Heatmap.astro';
+import Icon from './Icon.astro';
+import { APPS, GROUPS } from '../consts';
+import { T, type Lang } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = T[lang];
+const name = (key: string) => key.charAt(0).toUpperCase() + key.slice(1);
+---
+
+<Base lang={lang} title={t.home_title} description={t.home_desc} altPath={`${T[t.other].prefix}/`}>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={`${t.prefix}/mera/`}>{t.cta1} →</a>
+          <a class="btn btn-ghost" href="#apps">{t.cta2}</a>
+        </div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head"><strong>Mera</strong><span>{t.ledger_span}</span></div>
+        <Heatmap />
+        <div class="legend">
+          <span>{t.legend_lo}</span>
+          {[0, 1, 2, 3, 4].map((n) => <i style={`background:var(--h${n})`} />)}
+          <span>{t.legend_hi}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="story">
+    <div class="wrap story">
+      <div><h2>{t.story_h}</h2></div>
+      <div>
+        <blockquote>{t.story_quote}</blockquote>
+        <div class="story-text">
+          {t.story_p.map((p) => <p set:html={p} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="promises">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.promises_h}</h2>
+        <p>{t.promises_lead}</p>
+      </div>
+      <div class="grid">
+        {
+          t.promises.map(([icon, title, text]) => (
+            <div class="card">
+              <Icon name={icon} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="apps">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.apps_h}</h2>
+        <p>{t.apps_lead}</p>
+      </div>
+      {
+        GROUPS.map((g) => (
+          <div class="group">
+            <div class="group-title">
+              <h3>{t.groups[g][0]}</h3>
+              <span>{t.groups[g][1]}</span>
+            </div>
+            <div class="grid">
+              {APPS.filter((a) => a.group === g).map((a) =>
+                a.key === 'mera' ? (
+                  <a class="card app" href={`${t.prefix}/mera/`}>
+                    <span class="app-icon">
+                      <img src="/assets/mera-256.png" alt="" width="52" height="52" />
+                    </span>
+                    <div>
+                      <h4>Mera</h4>
+                      <p>{t.apps.mera}</p>
+                      <span class="pill soon">{t.soon}</span>
+                    </div>
+                  </a>
+                ) : (
+                  <div class="card app">
+                    <span class="app-icon" style={`background:${a.color}`} aria-hidden="true">
+                      {name(a.key).charAt(0)}
+                    </span>
+                    <div>
+                      <h4>{name(a.key)}</h4>
+                      <p>{t.apps[a.key]}</p>
+                      <span class="pill">{t.wip}</span>
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow faq">
+      <h2>{t.faq_h}</h2>
+      {
+        t.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p set:html={a} />
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

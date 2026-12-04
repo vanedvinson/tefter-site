@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGUAGES } from '../consts';
+import { T, type Lang } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<Base
+  lang={lang}
+  title={t.mera_title}
+  description={t.mera_desc}
+  altPath={`${T[t.other].prefix}/mera/`}
+>
+  <div class="hero">
+    <div class="wrap narrow">
+      <p class="crumbs"><a href={`${t.prefix}/`}>Tefter</a> / Mera</p>
+      <div class="app-hero">
+        <img src="/assets/mera-256.png" alt="" width="96" height="96" />
+        <div>
+          <h1>Mera</h1>
+          <div class="sub">{t.mera_sub}</div>
+        </div>
+      </div>
+      <p class="lead spaced">{t.mera_lead}</p>
+      <p><span class="pill soon">{t.mera_status}</span> <span class="pill">{t.mera_free}</span></p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <h2>{t.mera_features_h}</h2>
+      <ul class="features">
+        {
+          t.mera_features.map(([h, p]) => (
+            <li>
+              <strong>{h}</strong>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>{t.mera_data_h}</h2>
+      <ul class="features">
+        {
+          t.mera_data.map(([h, p]) => (
+            <li>
+              <strong>{h}</strong>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="spaced"><a href="/mera/privacy/">{t.mera_privacy_link} →</a></p>
+      <h2 class="spaced-lg">{t.mera_langs_h}</h2>
+      <ul class="langs">{LANGUAGES.map((l) => <li>{l}</li>)}</ul>
+      <p class="note spaced-lg">{t.mera_note}</p>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="wrap narrow faq">
+      <h2>{t.support_h}</h2>
+      <p set:html={t.support_p} />
+      {
+        t.support_faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p set:html={a} />
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

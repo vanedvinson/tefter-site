@@ -639,3 +639,32 @@ a.app:hover {
 .center {
   text-align: center;
 }
+
+.story-text {
+  margin-top: 1.4rem;
+}
+
+.spaced {
+  margin-top: 1.2rem;
+}
+
+.lead.spaced {
+  margin-top: 1.5rem;
+}
+
+.spaced-lg {
+  margin-top: 2.5rem;
+}
+
+.not-found {
+  padding: 3rem 0;
+}
+
+.not-found .lead {
+  margin: 0 auto 1.5rem;
+}
+
+.nf-sr {
+  margin-top: 2.5rem;
+  color: var(--muted);
+}
