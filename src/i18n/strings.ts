@@ -52,7 +52,7 @@ export const T = {
       [
         "tag",
         "Pay once",
-        "Free to download with a one-time unlock. No subscriptions. Mera is free."
+        "You buy the app once in the store and get every feature. No subscriptions, no in-app purchases, no ads."
       ],
       [
         "leaf",
@@ -123,7 +123,7 @@ export const T = {
     "mera_sub": "Macros & heatmap",
     "mera_lead": "A simple food log with no food database and no account. You enter only what you actually eat, and after a few days logging takes seconds.",
     "mera_status": "Coming soon to the App Store and Google Play",
-    "mera_free": "Free",
+    "mera_free": "One-time purchase",
     "mera_features_h": "What it does",
     "mera_features": [
       [
@@ -253,7 +253,7 @@ export const T = {
       [
         "tag",
         "Plaćaš jednom",
-        "Preuzimanje je besplatno, otključavanje se plaća jednom. Bez pretplate. Mera je besplatna."
+        "Aplikaciju kupiš jednom u prodavnici i dobijaš sve funkcije. Bez pretplate, kupovina u aplikaciji i reklama."
       ],
       [
         "leaf",
@@ -324,7 +324,7 @@ export const T = {
     "mera_sub": "Makroi i heatmap",
     "mera_lead": "Jednostavan dnevnik ishrane bez baze namirnica i bez naloga. Unosiš samo ono što stvarno jedeš, a posle nekoliko dana dnevni unos traje par sekundi.",
     "mera_status": "Uskoro na App Store-u i Google Play-u",
-    "mera_free": "Besplatna",
+    "mera_free": "Jednokratna kupovina",
     "mera_features_h": "Šta radi",
     "mera_features": [
       [
