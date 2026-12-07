@@ -3,7 +3,7 @@ export const EMAIL = 'tefter@edvinkovacevic.com';
 export const YEAR = 2026;
 
 export type Group = 'body' | 'mind' | 'home';
-export type AppKey = 'mera' | 'melem' | 'mena' | 'tayna' | 'talas' | 'ritam' | 'tava' | 'shapa' | 'leya';
+export type AppKey = 'mera' | 'melem' | 'mena' | 'tayna' | 'talas' | 'ritam' | 'tava' | 'shapa' | 'behar';
 
 export const APPS: { group: Group; key: AppKey; color: string }[] = [
   { group: 'body', key: 'mera', color: '#435334' },
@@ -14,7 +14,7 @@ export const APPS: { group: Group; key: AppKey; color: string }[] = [
   { group: 'mind', key: 'ritam', color: '#B5752A' },
   { group: 'home', key: 'tava', color: '#A8502F' },
   { group: 'home', key: 'shapa', color: '#7A5A3A' },
-  { group: 'home', key: 'leya', color: '#4E7F45' },
+  { group: 'home', key: 'behar', color: '#4E7F45' },
 ];
 
 export const GROUPS: Group[] = ['body', 'mind', 'home'];

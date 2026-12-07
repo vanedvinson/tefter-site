@@ -85,7 +85,7 @@ export const T = {
       "ritam": "Habits without pressure: a gentle rhythm instead of streaks.",
       "tava": "Your recipes, a weekly meal plan and a shopping list made from it.",
       "shapa": "Vaccines, medicine, vet visits and weight for every pet.",
-      "leya": "Watering, sowing and harvest for your garden and houseplants."
+      "behar": "Watering, sowing and harvest for your garden and houseplants."
     },
     "soon": "Coming soon",
     "wip": "In the works",
@@ -286,7 +286,7 @@ export const T = {
       "ritam": "Navike bez pritiska: blag ritam umesto nizova.",
       "tava": "Tvoji recepti, nedeljni plan obroka i spisak za kupovinu iz plana.",
       "shapa": "Vakcine, lekovi, posete veterinaru i težina za svakog ljubimca.",
-      "leya": "Zalivanje, setva i berba za baštu i sobne biljke."
+      "behar": "Zalivanje, setva i berba za baštu i sobne biljke."
     },
     "soon": "Uskoro",
     "wip": "U izradi",
