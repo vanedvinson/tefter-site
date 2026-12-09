@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { LANGUAGES } from '../consts';
+import { LANGUAGES, MERA_PLAY } from '../consts';
 import { T, type Lang } from '../i18n/strings';
 
 interface Props {
@@ -28,7 +28,10 @@ const t = T[lang];
         </div>
       </div>
       <p class="lead spaced">{t.mera_lead}</p>
-      <p><span class="pill soon">{t.mera_status}</span> <span class="pill">{t.mera_free}</span></p>
+      <p class="spaced">
+        <a class="btn btn-primary" href={MERA_PLAY} rel="noopener">{t.mera_play}</a>
+      </p>
+      <p><span class="pill">{t.mera_free}</span> <span class="pill">{t.mera_ios}</span></p>
     </div>
   </div>
 

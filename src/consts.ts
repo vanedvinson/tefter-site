@@ -1,6 +1,7 @@
 export const SITE = 'https://tefter.edvinkovacevic.com';
 export const EMAIL = 'tefter@edvinkovacevic.com';
 export const YEAR = 2026;
+export const MERA_PLAY = 'https://play.google.com/store/apps/details?id=com.edvinkovacevic.mera';
 
 export type Group = 'body' | 'mind' | 'home';
 export type AppKey = 'mera' | 'melem' | 'mena' | 'tayna' | 'talas' | 'ritam' | 'tava' | 'shapa' | 'behar';

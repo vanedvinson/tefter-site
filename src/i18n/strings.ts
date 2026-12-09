@@ -122,7 +122,9 @@ export const T = {
     "mera_desc": "Mera is a simple food log with no food database and no account. Your meals, your macros, the whole year on one screen. All data stays on your phone.",
     "mera_sub": "Macros & heatmap",
     "mera_lead": "A simple food log with no food database and no account. You enter only what you actually eat, and after a few days logging takes seconds.",
-    "mera_status": "Coming soon to the App Store and Google Play",
+    "mera_play": "Get it on Google Play",
+    "mera_ios": "App Store: coming soon",
+    "on_play": "On Google Play",
     "mera_free": "One-time purchase",
     "mera_features_h": "What it does",
     "mera_features": [
@@ -323,7 +325,9 @@ export const T = {
     "mera_desc": "Mera je jednostavan dnevnik ishrane bez baze namirnica i bez naloga. Tvoji obroci, tvoji makroi, cela godina na jednom ekranu. Svi podaci ostaju na telefonu.",
     "mera_sub": "Makroi i heatmap",
     "mera_lead": "Jednostavan dnevnik ishrane bez baze namirnica i bez naloga. Unosiš samo ono što stvarno jedeš, a posle nekoliko dana dnevni unos traje par sekundi.",
-    "mera_status": "Uskoro na App Store-u i Google Play-u",
+    "mera_play": "Preuzmi sa Google Play-a",
+    "mera_ios": "App Store: uskoro",
+    "on_play": "Na Google Play-u",
     "mera_free": "Jednokratna kupovina",
     "mera_features_h": "Šta radi",
     "mera_features": [
